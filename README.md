@@ -1,66 +1,123 @@
-# Suporte de mesa (moldura) para celular — impressão 3D
+# Suportes impressos em 3D para Xiaomi Redmi 13C
 
-Dimensionado para o **Xiaomi Redmi 13C** (168 × 78 × 8,09 mm, 192 g).
-Peça única, sem encaixes e sem parafusos. Segura o celular em pé na mesa,
-em **retrato ou paisagem**, e permite **carregar o aparelho apoiado**.
+Dois modelos, dimensionados para o **Redmi 13C** (168 × 78 × 8,09 mm, 192 g).
 
-**Arquivo para imprimir:** [`stl/suporte-celular-moldura.stl`](stl/suporte-celular-moldura.stl)
+| | Moldura porta-retrato | Suporte simples |
+|---|---|---|
+| Arquivos | [`stl/moldura-redmi13c.stl`](stl/moldura-redmi13c.stl) + [`stl/tampa-camera.stl`](stl/tampa-camera.stl) | [`stl/suporte-celular-moldura.stl`](stl/suporte-celular-moldura.stl) |
+| Tampa de câmera | **sim**, deslizante | não |
+| Orientação | só retrato | retrato **e** paisagem |
+| Tamanho | 100 × 85 × 193 mm | 110 × 85 × 72 mm |
+| Filamento | ~65 g | ~56 g |
 
-![prévia](previa.png)
+---
 
-## Medidas
+## 1. Moldura porta-retrato com tampa de câmera
+
+![moldura](previa-moldura.png)
+
+Envolve o aparelho inteiro como um porta-retrato. O celular entra **deslizando
+pela abertura do topo** e apoia no fundo da moldura; para tirar, empurre a
+aresta de baixo para cima pelo vão do cabo.
+
+### A tampa da câmera frontal
+
+![tampa](previa-tampa.png)
+
+No friso do topo há um **furo de 20 × 7,5 mm** alinhado com a câmera da gota, e
+uma **tampa que corre num trilho** na frente dele:
+
+- **fechada** — tampa centralizada, câmera totalmente tapada;
+- **aberta** — empurre a tampa ~25 mm para a direita; o furo fica livre e a
+  câmera enxerga normalmente.
+
+A tampa é segura por duas linguetas que a prendem pela frente, e o pegador
+saliente com três ranhuras dá apoio ao dedo.
+
+### Medidas
 
 | | |
 |---|---|
-| Dimensões externas | 110 × 85 × 72 mm |
-| Inclinação do aparelho | 25° em relação à vertical |
-| Canal de apoio | 11,5 mm (aparelho de 8,09 mm + 3,4 mm de folga para capa fina) |
-| Altura do piso acima da mesa | 18 mm |
-| Aba de retenção acima do piso | 14 mm |
-| Vão central para o cabo | 50 mm de largura × 18 mm de altura, aberto até a frente |
-| Volume | 119 cm³ (≈ 56 g em PLA com 20% de preenchimento) |
+| Dimensões externas | 100 × 85 × 193 mm |
+| Inclinação | 20° em relação à vertical |
+| Bolso do aparelho | 78,6 × 168,6 × 8,6 mm (folga de 0,3 mm por lado) |
+| Aba frontal | 3,5 mm nas laterais e embaixo |
+| Borda superior sobre a tela | 12,6 mm (é onde ficam o furo e o trilho) |
+| Janela traseira | 68 × 156 mm — libera a ilha da câmera traseira |
+| Vão do cabo | 50 mm de largura, ~19 mm de altura livre sob o aparelho |
+| Curso da tampa | 25 mm (fechada no centro, aberta à direita) |
 
-O aparelho encosta na moldura e a aba frontal impede que escorregue. A
-folga de 3,4 mm acomoda uma capa fina; com capa grossa (tipo anti-impacto)
-é preciso aumentar `CANAL` no script e regerar.
+### O que essa versão custa
 
-O vão central de 50 mm deixa livres o conector USB-C **e** o alto-falante
-inferior — a aresta de baixo do aparelho apoia nos 14 mm de piso de cada
-lado do vão.
+Vale saber antes de imprimir — são consequências diretas de envolver o aparelho:
 
-Em paisagem o aparelho apoia sobre os 100 mm da aba e sobrepõe as laterais —
-é o uso normal e continua estável (centro de massa do conjunto a 41 mm, contra
-85 mm de base; em retrato, 55 mm).
+- **Só funciona em retrato.** O bolso tem o contorno do Redmi 13C; deitado o
+  aparelho não entra. Para paisagem, use o suporte simples abaixo.
+- **A borda de cima cobre 12,6 mm da tela.** Para tapar a câmera frontal, a
+  moldura precisa passar por cima do vidro naquele ponto — não há como cobrir a
+  câmera sem cobrir a faixa de status junto.
+- **O alto-falante da orelha fica atrás da borda.** Chamadas no ouvido com o
+  aparelho encaixado ficam abafadas; tire-o da moldura para atender.
 
-## Configuração de impressão
+### Montagem
 
-- **Posição:** como está no STL, apoiado na base. **Sem suportes.**
-- **Altura de camada:** 0,2 mm
-- **Paredes:** 3 perímetros
-- **Preenchimento:** 15–20% (giroide ou grade)
-- **Material:** PLA ou PETG. Evite PLA se o suporte ficar em carro ou ao sol.
-- **Brim:** não é necessário; a base tem 110 × 85 mm de contato.
-- **Tempo estimado:** 4 a 6 h, dependendo da impressora.
+1. Imprima as duas peças.
+2. Encoste a tampa no **trecho da esquerda do trilho**, onde as linguetas são
+   interrompidas por 26 mm, e pressione até ela assentar no canal.
+3. Deslize para a direita. A partir daí ela só sai voltando àquele trecho.
 
-O único trecho em ponte é o topo da janela da moldura (36 mm de vão), que
-qualquer impressora calibrada faz sem problema.
+Se a tampa ficar dura, passe uma lixa fina nas bordas de cima e de baixo —
+a folga de projeto é de 0,2 mm por lado e impressoras com super-extrusão comem
+essa margem.
 
-### Acabamento recomendado
+### Impressão
 
-Cole quatro pés de feltro ou um retângulo de EVA sob a base — além de não
-riscar a mesa, aumenta o atrito e impede que o conjunto deslize quando você
-toca na tela.
+- **Posição:** como está no STL, apoiada na base. **Sem suportes.**
+- **Tampa:** deitada, face lisa no leito, pegador para cima. Sem suportes.
+- **Camada:** 0,2 mm (0,15 mm na tampa)
+- **Paredes:** 3 perímetros · **Preenchimento:** 15–20% na moldura, 100% na tampa
+- **Material:** PLA ou PETG
+- **Pontes:** o topo da janela frontal (40 mm) e o da janela traseira (44 mm)
+  são vãos em ponte — deixe a ventilação no máximo. Nada que exija suporte.
+- **Tempo:** 7 a 9 h a moldura, poucos minutos a tampa.
 
-## Como foi gerado
+---
 
-O STL foi construído por `gerar_suporte.py` (Python + trimesh + manifold3d).
-Você não precisa dele para imprimir — está no repositório apenas como
-registro da geometria, caso um dia queira alterar alguma medida:
+## 2. Suporte simples (sem tampa de câmera)
+
+![suporte](previa.png)
+
+O primeiro modelo: um berço inclinado que segura o aparelho pela aresta de
+baixo, em **retrato ou paisagem**, com o canal folgado em 11,5 mm.
+
+| | |
+|---|---|
+| Dimensões | 110 × 85 × 72 mm |
+| Inclinação | 25° |
+| Canal | 11,5 mm (8,09 mm do aparelho + 3,4 mm para capa fina) |
+| Piso acima da mesa | 18 mm |
+| Vão do cabo | 50 mm, liberando USB-C e alto-falante inferior |
+
+Imprime na posição do STL, sem suportes, 0,2 mm de camada, 15–20% de
+preenchimento.
+
+---
+
+## Acabamento
+
+Cole pés de feltro ou um retângulo de EVA sob a base dos dois modelos: não
+risca a mesa e impede que escorreguem quando você toca na tela.
+
+## Como foram gerados
+
+`gerar_moldura.py` e `gerar_suporte.py` constroem a geometria com Python
+(trimesh + manifold3d). Você não precisa deles para imprimir — ficam no
+repositório como registro, caso queira mexer em alguma medida:
 
 ```bash
-pip install trimesh manifold3d shapely mapbox_earcut numpy scipy
+pip install trimesh manifold3d shapely mapbox_earcut numpy scipy rtree
+python3 gerar_moldura.py
 python3 gerar_suporte.py
 ```
 
-Os parâmetros ficam todos no bloco do topo do arquivo (inclinação, folga do
-canal, largura, espessuras, tamanho da janela).
+Os parâmetros estão todos no bloco do topo de cada arquivo.
